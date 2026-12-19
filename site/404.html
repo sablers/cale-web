@@ -10,6 +10,13 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/styles.css">
 <script src="/assets/errors.js" defer></script>
+<script>
+  // Invite links (heycale.com/i/KIWI7Q): Pages has no rewrites, so hand the code to /i/.
+  (function () {
+    var m = location.pathname.match(/^\/i\/([A-Za-z0-9_-]{4,40})\/?$/);
+    if (m) location.replace('/i/?c=' + encodeURIComponent(m[1].toUpperCase()));
+  })();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>

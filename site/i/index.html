@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>친구가 Cale에 초대했어요 · Cale 케일</title>
+<meta name="description" content="친구가 보낸 초대 코드를 Cale 앱의 프로필 › 코드 입력에 넣으면 함께 Plus 혜택을 받아요.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F6EF">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/errors.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cale">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="친구가 Cale에 초대했어요">
+<meta property="og:description" content="초대 코드를 넣으면 함께 Plus 혜택을 받아요. 사진 한 장, 말 한마디로 식단을 기록해요.">
+<meta property="og:image" content="https://heycale.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  .invite { min-height: 64vh; display: grid; place-items: center; text-align: center; padding: 56px 0 40px; }
+  .invite .box { max-width: 420px; margin: 0 auto; }
+  .invite img.icon { width: 88px; height: 88px; border-radius: 22px; margin: 0 auto 20px; display: block; }
+  .invite h1 { font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.3; margin: 0 0 .4em; letter-spacing: -0.02em; }
+  .invite .lead { color: var(--muted); margin: 0 0 28px; }
+  .code-card { display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 20px; border: 1.5px dashed var(--green); border-radius: 18px; background: var(--card); text-align: left; }
+  .code-card .label { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .code-card .value { flex: 1; font-size: 1.5rem; font-weight: 900; letter-spacing: .14em; color: var(--ink); word-break: break-all; }
+  .code-card button { font: inherit; font-weight: 700; font-size: .95rem; border: 0; border-radius: 12px; padding: 10px 14px; background: var(--soft); color: var(--green-dark); cursor: pointer; }
+  .invite .cta-row { margin-top: 18px; display: grid; gap: 10px; }
+  .invite .btn { width: 100%; justify-content: center; }
+  .steps { text-align: left; margin: 28px 0 0; padding: 18px 20px; border-radius: 18px; background: var(--card); list-style: none; display: grid; gap: 10px; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; }
+  .steps li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 12px; background: var(--soft); color: var(--green-dark); font-weight: 800; font-size: .85rem; display: inline-grid; place-items: center; }
+  .copied { min-height: 1.4em; margin: 8px 0 0; font-size: .9rem; font-weight: 600; color: var(--green-dark); }
+  .missing { display: none; }
+  .no-code .has-code { display: none; }
+  .no-code .missing { display: block; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Cale 홈"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Cale</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">소개</a>
+      <a href="/support/">지원</a>
+      <a href="/privacy/">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap invite">
+    <div class="box">
+      <img class="icon" src="/assets/icon-512.png" alt="" width="88" height="88">
+      <h1>친구가 Cale에<br>초대했어요</h1>
+      <div class="has-code">
+        <p class="lead">아래 초대 코드를 앱에 넣으면 함께 Plus 혜택을 받아요.</p>
+        <div class="code-card">
+          <span class="label">초대 코드</span>
+          <span class="value" id="code"></span>
+          <button type="button" id="copy">복사</button>
+        </div>
+        <p class="copied" id="copied" role="status" aria-live="polite"></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="open" href="/">Cale 앱에서 열기</a>
+        </div>
+        <ol class="steps">
+          <li>Cale 앱을 설치하고 시작해요</li>
+          <li>로그인한 뒤 프로필 › 코드 입력을 눌러요</li>
+          <li>초대 코드를 넣으면 바로 Plus를 받아요</li>
+        </ol>
+      </div>
+      <div class="missing">
+        <p class="lead">초대 코드가 링크에 없어요. 친구에게 받은 링크를 다시 열어 주세요.</p>
+        <div class="cta-row"><a class="btn btn-primary" href="/">Cale 알아보기</a></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="28" height="28" loading="lazy"><span>Cale</span></a>
+      <p class="mt-10">© 2026 Sablers. 문의 <a class="mail" href="mailto:info@sablers.com">info@sablers.com</a></p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="/">소개</a></li>
+      <li><a href="/support/">지원</a></li>
+      <li><a href="/privacy/">개인정보 처리방침</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+  // heycale.com/i/KIWI7Q arrives here as /i/?c=KIWI7Q (404.html forwards it: Pages has no rewrites).
+  (function () {
+    var raw = new URLSearchParams(location.search).get('c') || '';
+    var code = raw.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
+    if (code.length < 4) { document.body.classList.add('no-code'); return; }
+    document.getElementById('code').textContent = code;
+    document.title = '초대 코드 ' + code + ' · Cale 케일';
+    // The app opens 코드 입력 with the code filled in (iOS and Android handle cale://code/…).
+    document.getElementById('open').href = 'cale://code/' + encodeURIComponent(code);
+    var copied = document.getElementById('copied');
+    document.getElementById('copy').addEventListener('click', function () {
+      var done = function () { copied.textContent = '초대 코드를 복사했어요'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () { copied.textContent = '길게 눌러 코드를 복사해 주세요'; });
+      } else { copied.textContent = '길게 눌러 코드를 복사해 주세요'; }
+    });
+  })();
+</script>
+</body>
+</html>
