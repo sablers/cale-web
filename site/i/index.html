@@ -55,7 +55,7 @@
   .steps li { display: flex; gap: 14px; align-items: center; padding: 14px 0; }
   .steps li + li { border-top: 1px solid var(--line); }
   .steps .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); color: var(--text); font-weight: 800; display: grid; place-items: center; font-size: .95rem; }
-  .steps li:last-child .n { background: var(--primary); color: var(--on-primary); }
+  .steps li:last-child .n { background: var(--primary-strong); color: var(--on-primary); }
   .steps b { display: block; font-size: 1.02rem; }
   .steps small { display: block; color: var(--text-2); font-size: .9rem; }
   .steps li:last-child small { color: var(--accent); font-weight: 600; }
@@ -68,7 +68,7 @@
   .about b { display: block; font-size: 1rem; }
   .about span span { display: block; color: var(--text-2); font-size: .9rem; }
   .about .more { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: none; }
-  @media (prefers-color-scheme: dark) { .steps .n, .about .ico { background: #2A2A30; } .steps li:last-child .n { background: var(--primary); } }
+  @media (prefers-color-scheme: dark) { .steps .n, .about .ico { background: #2A2A30; } .steps li:last-child .n { background: var(--primary-strong); } }
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: .95rem; transition: opacity .25s ease, transform .25s var(--ease); z-index: 60; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .missing { display: none; }

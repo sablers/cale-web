@@ -16,13 +16,14 @@
   --line: #E7EBE9;
   --track: #E6ECE9;
   --text: #1A1D1C;
-  --text-2: #6D7471;
-  --text-3: #8E9592;
+  --text-2: #5F6663;          /* app #6D7471, darkened for 4.5:1 on surface */
+  --text-3: #6D7471;
   --primary: #4DB886;
+  --primary-strong: #23805A;   /* filled buttons with white labels (app onSoft) */
   --on-primary: #FFFFFF;
   --soft: #DDF3E8;
   --on-soft: #23805A;
-  --accent: #23905F;
+  --accent: #1E7A51;           /* app #23905F, darkened for 4.5:1 text on white/soft */
   --user-bubble: #2F6E52;
   --on-user-bubble: #FFFFFF;
   --agent-bubble: #E4F5EC;
@@ -66,6 +67,7 @@
     --text-2: #B3B3BD;
     --text-3: #8A8A94;
     --primary: #A6F59A;
+    --primary-strong: #A6F59A;
     --on-primary: #0B0B0C;
     --soft: #242538;
     --on-soft: #C9CCFF;
@@ -156,7 +158,7 @@ strong { font-weight: 700; }
 .btn-store:hover { color: var(--cta-text); opacity: .9; }
 .btn-store .store-label { display: grid; line-height: 1.15; text-align: left; }
 .btn-store .store-label small { font-size: .72rem; font-weight: 600; opacity: .72; letter-spacing: 0; }
-.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary { background: var(--primary-strong); color: var(--on-primary); }
 .btn-primary:hover { color: var(--on-primary); opacity: .92; }
 .btn-soft { background: var(--surface); color: var(--text); }
 .btn-soft:hover { color: var(--text); background: var(--track); }
