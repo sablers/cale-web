@@ -2,31 +2,36 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cale 케일 · AI 식단·운동 기록</title>
-<meta name="description" content="케일은 대화로 식단을 챙기는 AI 식단 파트너 앱입니다. 식사 사진이나 한 줄 대화로 기록하고, 케일과 이야기하며 하루 목표를 지켜요.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cale 케일 · 사진 한 장, 말 한마디로 끝나는 식단 기록</title>
+<meta name="description" content="케일은 대화로 식단을 챙기는 AI 식단 파트너예요. 먹은 걸 찍거나 말하면 칼로리와 탄단지를 기록하고, 지난 대화와 기록을 기억해서 이어 말해요.">
 <link rel="canonical" href="https://heycale.com/">
-<meta name="theme-color" content="#F5F6EF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="preload" href="/assets/shots/meal-salmon.webp" as="image">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/site.js" defer></script>
 <script src="/assets/errors.js" defer></script>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cale">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://heycale.com/">
-<meta property="og:title" content="Cale 케일 · AI 식단·운동 기록">
-<meta property="og:description" content="케일은 대화로 식단을 챙기는 AI 식단 파트너 앱입니다. 식사 사진이나 한 줄 대화로 기록하고, 케일과 이야기하며 하루 목표를 지켜요.">
+<meta property="og:title" content="Cale 케일 · 사진 한 장, 말 한마디로 끝나는 식단 기록">
+<meta property="og:description" content="먹은 걸 찍거나 말하면 칼로리와 탄단지를 기록하고, 지난 대화를 기억해서 이어 말하는 AI 식단 파트너.">
 <meta property="og:image" content="https://heycale.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="케일 앱 아이콘과 식단·운동 기록 예시 화면">
+<meta property="og:image:alt" content="케일 마스코트 빼꼼과 채팅으로 식단을 기록하는 앱 화면">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cale 케일 · AI 식단·운동 기록">
-<meta name="twitter:description" content="케일은 대화로 식단을 챙기는 AI 식단 파트너 앱입니다. 식사 사진이나 한 줄 대화로 기록하고, 케일과 이야기하며 하루 목표를 지켜요.">
+<meta name="twitter:title" content="Cale 케일 · 사진 한 장, 말 한마디로 끝나는 식단 기록">
+<meta name="twitter:description" content="먹은 걸 찍거나 말하면 칼로리와 탄단지를 기록하고, 지난 대화를 기억해서 이어 말하는 AI 식단 파트너.">
 <meta name="twitter:image" content="https://heycale.com/assets/og.png">
-<meta name="twitter:image:alt" content="케일 앱 아이콘과 식단·운동 기록 예시 화면">
+<meta name="twitter:image:alt" content="케일 마스코트 빼꼼과 채팅으로 식단을 기록하는 앱 화면">
 
 <script type="application/ld+json">
 {
@@ -36,15 +41,12 @@
   "alternateName": "케일",
   "url": "https://heycale.com/",
   "image": "https://heycale.com/assets/icon-512.png",
-  "description": "케일은 대화로 식단을 챙기는 AI 식단 파트너 앱입니다. 식사 사진이나 한 줄 대화로 기록하고, 케일과 이야기하며 하루 목표를 지켜요.",
+  "description": "케일은 대화로 식단을 챙기는 AI 식단 파트너예요. 먹은 걸 찍거나 말하면 칼로리와 탄단지를 기록하고, 지난 대화와 기록을 기억해서 이어 말해요.",
   "operatingSystem": "iOS 17 이상",
   "applicationCategory": "HealthApplication",
   "inLanguage": "ko",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Sablers",
-    "email": "info@sablers.com"
-  }
+  "installUrl": "https://apps.apple.com/kr/app/id6847017267",
+  "publisher": { "@type": "Organization", "name": "Sablers", "email": "info@sablers.com" }
 }
 </script>
 </head>
@@ -53,11 +55,12 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Cale 홈"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Cale</span></a>
+    <a class="brand" href="/" aria-label="Cale 홈"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span>Cale</span></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="/" aria-current="page">소개</a>
       <a href="/support/">지원</a>
       <a href="/privacy/">개인정보</a>
+      <a class="nav-cta" href="https://apps.apple.com/kr/app/id6847017267">앱 받기</a>
     </nav>
   </div>
 </header>
@@ -66,140 +69,223 @@
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span>App Store 출시</span>
-        <h1 id="hero-title"><em>식단·운동 기록</em>을<br>한곳에서</h1>
-        <p class="lead">케일은 대화로 식단을 챙기는 AI 식단 파트너예요. 식사 사진을 찍거나 먹은 걸 말하면 칼로리와 탄단지를 기록하고, 지난 대화와 기록을 기억해서 이어 말해요.</p>
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>대화로 챙기는 AI 식단 파트너</span>
+        <h1 id="hero-title">사진 한 장, 말 한마디로<br>끝나는 <span class="hl">식단 기록</span></h1>
+        <p class="lead">먹은 걸 찍거나 말하면 케일이 칼로리와 탄단지를 기록해요. 틀린 건 말로 고치고, 지난 대화와 기록을 기억해서 이어 말해요.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/support/">설치·문의 안내</a>
-          <a class="btn btn-ghost" href="#features">기능 둘러보기</a>
+          <a class="btn btn-store" href="https://apps.apple.com/kr/app/id6847017267">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <span class="store-label"><small>iPhone 무료</small>App Store에서 받기</span>
+          </a>
+          <a class="btn btn-ghost" href="#how">어떻게 기록하나요</a>
         </div>
-        <p class="note">App Store에서 ‘케일’ 또는 ‘Cale’을 검색해 설치하세요.</p>
-      </div>
-      <div class="hero-phones">
-        <figure class="phone side left"><img src="/assets/screens/08-analysis.jpg" width="540" height="1174" alt="식단 분석 화면: 연어·현미밥·모둠 채소와 저녁 580kcal 표시"></figure>
-        <figure class="phone center"><img src="/assets/screens/06-home.jpg" width="540" height="1174" fetchpriority="high" alt="홈 화면: 오늘 남은 칼로리 840kcal와 62% 진행 링, 탄단지 섭취량, 아침·점심·저녁 식사 기록"></figure>
-        <figure class="phone side right"><img src="/assets/screens/16-report.jpg" width="540" height="1174" alt="리포트 화면: 최근 4개월 인바디 체중 변화 그래프와 요일별 운동 통계 막대 그래프"></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="section" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">주요 기능</span>
-        <h2 id="features-title">먹고, 움직이고, 돌아보는<br>하루를 한 앱에서</h2>
-        <p>식단 기록부터 운동, 몸의 변화까지. 매일 쓰기 편하도록 단순하게 만들고 있어요.</p>
+        <p class="note">게스트로 바로 시작하고, 기록이 쌓이면 Apple·Google로 로그인해 이어 쓸 수 있어요.</p>
       </div>
 
-      <article class="feature" aria-labelledby="f1">
-        <div class="feature-text">
-          <span class="eyebrow">01 · 식단 사진 기록</span>
-          <h3 id="f1">사진 한 장으로<br>식단 기록</h3>
-          <p>식사 사진을 찍거나 고르면 AI가 음식과 양을 추정해 칼로리와 탄단지를 바로 기록해요. 추정이라 실제와 다를 수 있어서, 케일에게 말하면 바로 고쳐요.</p>
-          <ul class="checks">
-            <li>음식별 칼로리와 탄수화물·단백질·지방 추정</li>
-            <li>“반만 먹었어”, “이건 군만두야”로 바로 수정</li>
-            <li>사진 없이 대화로도 기록</li>
-          </ul>
-          <div class="macro-chips" aria-hidden="true">
-            <span class="chip"><i class="c"></i>탄수화물</span>
-            <span class="chip"><i class="p"></i>단백질</span>
-            <span class="chip"><i class="f"></i>지방</span>
+      <div class="hero-stage">
+        <svg class="peek peek-hide" viewBox="0 14 100 86" aria-hidden="true"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><g class="eyes"><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/><circle class="shine" cx="41.4" cy="62" r="2.6"/><circle class="shine" cx="62.1" cy="65.75" r="2.6"/></g></svg>
+
+        <div class="float-card streak" aria-hidden="true">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.4 3-1 4.8-2.6 6.5C8.4 10.4 6.6 12.3 6.6 15.4a5.4 5.4 0 0 0 10.8 0c0-2.3-.9-4-2.2-5.4-.2 1.2-.9 2.2-1.9 2.6.4-3.4-.2-7.2-.7-10.4z"/></svg></span>
+          <span><span class="num">15</span>일째 연속 기록<small>오늘도 이어졌어요</small></span>
+        </div>
+        <div class="float-card left" aria-hidden="true">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8" opacity=".3"/><path d="M12 4a8 8 0 1 1-7.4 4.9"/></svg></span>
+          <span>오늘 남은 칼로리<small><span class="num">405</span> kcal · 탄단지 균형 좋아요</small></span>
+        </div>
+
+        <figure class="phone" id="demo" role="img" aria-label="케일 채팅 화면 예시: 연어 저녁 사진을 보내면 케일이 구운 연어 외 2개 580kcal로 분석해 기록하고, 밥은 반만 먹었다고 말하면 435kcal로 고쳐 줘요.">
+          <div class="screen" aria-hidden="true">
+            <span class="island"></span>
+            <div class="sbar"><span class="num">9:41</span>
+              <svg viewBox="0 0 66 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="5.5" width="3" height="6.5" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/><path d="M29 2.4c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 29 .8c-2.8 0-5.3 1.1-7.1 2.8L23 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.1-1.2A6.9 6.9 0 0 0 29 4.2c-1.8 0-3.5.7-4.7 1.8l1.1 1.2c1-.9 2.2-1.4 3.6-1.4zm0 3.3c-.6 0-1.2.3-1.6.7L29 11.5l1.6-1.7c-.4-.4-1-.7-1.6-.7z"/><rect x="41" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="43" y="3" width="16" height="6" rx="1.6"/><rect x="64" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg>
+            </div>
+            <div class="chat-head">
+              <span class="av"><svg class="peek" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><g class="eyes"><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/><circle class="shine" cx="41.4" cy="62" r="2.6"/><circle class="shine" cx="62.1" cy="65.75" r="2.6"/></g></svg></span>
+              <span><b>케일</b><small>AI 식단 파트너</small></span>
+              <span class="streak-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.4 3-1 4.8-2.6 6.5C8.4 10.4 6.6 12.3 6.6 15.4a5.4 5.4 0 0 0 10.8 0c0-2.3-.9-4-2.2-5.4-.2 1.2-.9 2.2-1.9 2.6.4-3.4-.2-7.2-.7-10.4z"/></svg><span class="num">15</span></span>
+            </div>
+            <div class="thread">
+              <div class="msg agent"><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble">점심 잘 먹었네! 저녁은 단백질 위주로 600kcal 안쪽이면 딱이야.</div></div>
+              <div class="msg agent" data-step="0"><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble">저녁 먹었어? 사진 한 장이면 기록 끝이야.</div></div>
+              <div class="msg me" data-step="1"><span class="time">오후 7:18</span><div class="photo"><img src="/assets/shots/meal-salmon.webp" alt="" width="272" height="365"></div></div>
+              <div class="msg agent" data-step="2" data-transient><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble typing"><i></i><i></i><i></i></div></div>
+              <div class="meal-card" data-step="3">
+                <div class="top"><span class="thumb"><img src="/assets/shots/meal-salmon.webp" alt="" width="38" height="38"></span><span><b>구운 연어 외 2개</b><span class="kcal num">580 kcal</span></span></div>
+                <div class="macros"><span><i style="background:var(--carbs)"></i>탄수 <b class="num">60g</b></span><span><i style="background:var(--protein)"></i>단백질 <b class="num">40g</b></span><span><i style="background:var(--fat)"></i>지방 <b class="num">20g</b></span></div>
+                <div class="acts"><span>다시 선택</span><span class="go" data-press>저녁으로 기록</span></div>
+              </div>
+              <div class="msg agent" data-step="4"><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble">저녁으로 기록했어! 단백질 40g 채웠고, 오늘 남은 건 260kcal야.</div></div>
+              <div class="msg me" data-step="5"><span class="time">오후 7:19</span><div class="bubble">아 근데 밥은 반만 먹었어</div></div>
+              <div class="msg agent" data-step="6" data-transient><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble typing"><i></i><i></i><i></i></div></div>
+              <div class="msg agent" data-step="7"><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble">현미밥 반 공기로 고쳤어. 저녁은 435kcal, 오늘 405kcal 남았어.</div></div>
+            </div>
+            <div class="composer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/></svg>
+              <span>케일에게 메시지 보내기</span>
+              <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+            </div>
+            <div class="tabbar">
+              <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-4.9 0-8.8 3.4-8.8 7.7 0 2.3 1.1 4.3 2.9 5.7l-.7 3.3 3.6-1.9c.9.3 1.9.4 3 .4 4.9 0 8.8-3.4 8.8-7.6S16.9 3.5 12 3.5z"/></svg>채팅</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>대시보드</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.8-3.6 3.7-5.6 7.2-5.6s6.4 2 7.2 5.6"/></svg>프로필</span>
+            </div>
           </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>기록하는 법</span>
+        <h2 id="how-title">앱을 배울 필요 없이<br>그냥 말하면 돼요</h2>
+        <p>메뉴를 찾고 칸을 채우는 대신, 친구한테 말하듯 케일에게 알려 주세요.</p>
+      </div>
+      <div class="ways">
+        <article class="way reveal">
+          <span class="num-badge" aria-hidden="true">1</span>
+          <h3>사진 한 장</h3>
+          <p>찍거나 앨범에서 고르면 음식과 양을 알아보고 칼로리와 탄단지를 계산해요.</p>
+          <div class="ill" aria-hidden="true">
+            <div class="ill-photo">
+              <img src="/assets/shots/meal-salmon.webp" alt="" width="56" height="56" loading="lazy">
+              <span><b>구운 연어 외 2개</b><span class="kcal num">580 kcal</span>
+                <span class="bars"><i style="width:30px;background:var(--carbs)"></i><i style="width:22px;background:var(--protein)"></i><i style="width:14px;background:var(--fat)"></i></span></span>
+            </div>
+          </div>
+        </article>
+        <article class="way reveal">
+          <span class="num-badge" aria-hidden="true">2</span>
+          <h3>말 한마디</h3>
+          <p>사진이 없어도 괜찮아요. 한 줄이면 기록되고, 틀린 건 말로 바로 고쳐요.</p>
+          <div class="ill" aria-hidden="true">
+            <div class="msg me"><div class="bubble">점심에 김치찌개랑 공기밥 먹었어</div></div>
+            <div class="msg agent"><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble">점심으로 기록했어. 760kcal, 나트륨이 좀 많으니 저녁은 싱겁게!</div></div>
+          </div>
+        </article>
+        <article class="way reveal">
+          <span class="num-badge" aria-hidden="true">3</span>
+          <h3>케일이 먼저</h3>
+          <p>정한 식사 시간에 먼저 물어보고, 연속 기록이 끊기기 전에 살짝 알려 줘요.</p>
+          <div class="ill" aria-hidden="true">
+            <div class="msg agent"><svg class="peek mini" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/></svg><div class="bubble">오늘은 아직 기록이 없네. 한 끼만 남겨도 연속 기록이 16일째로 이어져!</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features with real app screens -->
+  <section class="section" id="features" aria-labelledby="features-title" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="features-title" class="sr-only">주요 기능</h2>
+
+      <article class="feature reveal" aria-labelledby="f1">
+        <div class="feature-text">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>목표 설정</span>
+          <h3 id="f1">몇 마디 나누면<br>나만의 하루 목표가 나와요</h3>
+          <p>설문지 대신 케일이 대화로 물어봐요. 성별과 나이, 키와 몸무게, 평소 활동량을 듣고 하루 칼로리와 탄단지 목표를 계산해요.</p>
+          <ul class="checks">
+            <li>감량 · 유지 · 증량 · 근육 증량, 속도까지 골라요</li>
+            <li>기초대사량과 활동량으로 계산한 하루 목표</li>
+            <li>목표를 바꾸고 싶을 땐 채팅으로 말하면 끝</li>
+          </ul>
         </div>
-        <div class="feature-shots">
-          <figure class="phone"><img src="/assets/screens/07-camera.jpg" width="540" height="1174" loading="lazy" alt="식단 촬영 화면: 연어 스테이크와 현미밥, 채소가 담긴 접시를 카메라 프레임에 맞추는 모습"></figure>
-          <figure class="phone"><img src="/assets/screens/08-analysis.jpg" width="540" height="1174" loading="lazy" alt="식단 분석 화면: 연어·현미밥·모둠 채소와 저녁 580kcal 표시"></figure>
+        <div class="shots">
+          <figure class="shot"><picture><source srcset="/assets/shots/plan-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shots/plan-light.webp" width="600" height="1304" loading="lazy" alt="목표 설정 채팅: 성별과 나이를 답하면 케일이 감량 목표 하루 2,100kcal와 탄수화물 210g·단백질 168g·지방 65g 플랜 카드를 보여 줘요"></picture></figure>
         </div>
       </article>
 
-      <article class="feature reverse" aria-labelledby="f2">
+      <article class="feature reverse reveal" aria-labelledby="f2">
         <div class="feature-text">
-          <span class="eyebrow">02 · 한눈에 보는 오늘</span>
-          <h3 id="f2">오늘 남은 칼로리,<br>링 하나로 확인</h3>
-          <p>홈 화면에서 오늘 남은 칼로리와 목표 대비 진행률, 탄수화물·단백질·지방 섭취량을 한 번에 볼 수 있어요. 아침·점심·저녁·간식 기록도 날짜별로 정리돼요.</p>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>대시보드</span>
+          <h3 id="f2">오늘 얼마나 먹었는지<br>한눈에</h3>
+          <p>남은 칼로리와 탄단지 진행도, 이번 주 기록을 대시보드 한 화면에 모았어요. 날짜를 넘기면 지난 기록도 바로 볼 수 있어요.</p>
           <ul class="checks">
-            <li>하루 칼로리 링과 탄단지 진행 바</li>
-            <li>끼니별 식사 기록과 음식별 칼로리</li>
-            <li>가운데 카메라 버튼으로 빠른 기록</li>
+            <li>남은 칼로리 링과 탄단지 진행 바</li>
+            <li>이번 주 연속 기록 체크</li>
+            <li>목표 칼로리와 탄단지 목표 카드</li>
           </ul>
         </div>
-        <div class="feature-shots">
-          <figure class="phone"><img src="/assets/screens/06-home.jpg" width="540" height="1174" loading="lazy" alt="홈 화면: 12월 13일, 오늘 남은 칼로리 840kcal(1,360 / 2,200kcal 섭취)와 탄수화물·단백질·지방 섭취량"></figure>
-          <figure class="phone"><img src="/assets/screens/09-record.jpg" width="540" height="1174" loading="lazy" alt="기록 화면: 섭취 1,360kcal·목표 2,200kcal, 아침 520kcal와 점심 840kcal의 음식별 칼로리 목록"></figure>
+        <div class="shots">
+          <figure class="shot"><picture><source srcset="/assets/shots/dashboard-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shots/dashboard-light.webp" width="600" height="1304" loading="lazy" alt="대시보드: 15일째 연속 기록 중, 오늘 남은 칼로리 840kcal와 62% 링, 탄수화물 160/250g·단백질 108/154g·지방 32/64g"></picture></figure>
         </div>
       </article>
 
-      <article class="feature" aria-labelledby="f3">
+      <article class="feature reveal" aria-labelledby="f3">
         <div class="feature-text">
-          <span class="eyebrow">03 · 운동 루틴·기록</span>
-          <h3 id="f3">루틴대로 시작하고<br>세트마다 체크</h3>
-          <p>요일별 운동 루틴을 만들어 두고, 운동을 시작하면 타이머와 함께 세트를 하나씩 체크할 수 있어요. 걷기·러닝·사이클 같은 유산소는 프리셋으로 빠르게 기록해요.</p>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>연속 기록</span>
+          <h3 id="f3">하루 한 끼면 충분해요,<br>불꽃을 이어가요</h3>
+          <p>한 끼만 기록해도 그날의 불꽃이 켜져요. 깜빡한 날은 휴식권이 지켜 주고, 3일 · 7일 · 14일 · 30일 · 100일마다 배지를 받아요.</p>
           <ul class="checks">
-            <li>오늘의 루틴과 종목별 무게·횟수·세트</li>
-            <li>운동 시간 타이머와 세트 진행 체크</li>
-            <li>걷기, 러닝, 사이클, 스텝밀, 수영 등 유산소 프리셋</li>
+            <li>채팅 헤더의 불꽃 숫자로 오늘 상태 확인</li>
+            <li>7일 기록할 때마다 휴식권 1개 (최대 2개)</li>
+            <li>달력으로 보는 지난 기록과 최고 기록</li>
           </ul>
         </div>
-        <div class="feature-shots">
-          <figure class="phone"><img src="/assets/screens/12-workout.jpg" width="540" height="1174" loading="lazy" alt="운동 화면: 오늘의 루틴 ‘상체 A · 가슴/삼두’ 종목 목록과 운동 시작 버튼"></figure>
-          <figure class="phone"><img src="/assets/screens/13-workout-live.jpg" width="540" height="1174" loading="lazy" alt="운동 진행 화면: 운동 시간 타이머와 벤치프레스 40kg × 10회 세트 체크 목록"></figure>
+        <div class="shots two">
+          <figure class="shot"><picture><source srcset="/assets/shots/streak-chat-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shots/streak-chat-light.webp" width="600" height="1304" loading="lazy" alt="채팅 속 연속 기록 카드: 15일째 연속 기록 중, 이번 주 월요일부터 금요일까지 체크"></picture></figure>
+          <figure class="shot"><picture><source srcset="/assets/shots/streak-detail-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shots/streak-detail-light.webp" width="600" height="1304" loading="lazy" alt="연속 기록 상세: 12월 달력, 3일·7일·14일 배지 획득, 휴식권 1개"></picture></figure>
         </div>
       </article>
 
-      <article class="feature reverse" aria-labelledby="f4">
+      <article class="feature reverse reveal" aria-labelledby="f4">
         <div class="feature-text">
-          <span class="eyebrow">04 · 리포트</span>
-          <h3 id="f4">몸의 변화와<br>한 주의 흐름을 그래프로</h3>
-          <p>샘플 체중·골격근량·체지방률과 주간 운동·섭취 기록을 그래프로 볼 수 있어요.</p>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>친구 초대</span>
+          <h3 id="f4">친구랑 같이 하면<br>둘 다 1개월 무료</h3>
+          <p>초대 링크를 보내 친구가 가입하면 친구는 바로 Plus 1개월, 친구가 3일 기록하면 나도 Plus 1개월을 받아요.</p>
           <ul class="checks">
-            <li>인바디 변화 추이 그래프</li>
-            <li>요일별 주간 운동 통계</li>
-            <li>목표 대비 주간 섭취 칼로리</li>
+            <li>카톡, 메시지 어디로든 초대 링크 보내기</li>
+            <li>프로필에서 초대 현황 확인</li>
+            <li>초대 혜택은 최대 5번까지</li>
           </ul>
         </div>
-        <div class="feature-shots">
-          <figure class="phone"><img src="/assets/screens/16-report.jpg" width="540" height="1174" loading="lazy" alt="리포트 화면: 체중 58.6kg·골격근량 23.6kg·체지방률 25.3% 인바디 변화 그래프와 주간 운동 통계"></figure>
+        <div class="shots">
+          <figure class="shot"><picture><source srcset="/assets/shots/invite-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shots/invite-light.webp" width="600" height="1304" loading="lazy" alt="친구 초대 화면: 친구랑 같이 기록하면 둘 다 1개월 무료, 초대 단계와 초대 현황, 내 초대 코드"></picture></figure>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- Plan + more screens -->
-  <section class="section section-tight" aria-labelledby="more-title">
+  <!-- Privacy -->
+  <section class="section" id="privacy" aria-labelledby="privacy-title" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">나에게 맞춘 시작</span>
-        <h2 id="more-title">몇 가지 질문으로<br>나만의 플랜을</h2>
-        <p>목표를 선택하고 하루 목표 칼로리와 체중 목표 곡선이 표시되는 화면을 체험해 보세요.</p>
-      </div>
-      <div class="gallery" tabindex="0" role="region" aria-label="앱 화면 미리보기">
-        <figure><div class="phone"><img src="/assets/screens/02-onboarding-goal.jpg" width="540" height="1174" loading="lazy" alt="목표 선택 화면: 체중 감량, 근육 증가, 체중 유지 중 선택"></div><figcaption>목표 선택</figcaption></figure>
-        <figure><div class="phone"><img src="/assets/screens/03-onboarding-plan.jpg" width="540" height="1174" loading="lazy" alt="맞춤 플랜 화면: 체중 58.0kg에서 61.0kg까지의 목표 곡선과 하루 목표 2,340kcal"></div><figcaption>맞춤 플랜</figcaption></figure>
-        <figure><div class="phone"><img src="/assets/screens/14-cardio.jpg" width="540" height="1174" loading="lazy" alt="유산소 화면: 걷기, 인클라인 걷기, 러닝, 사이클, 스텝밀, 수영 프리셋과 예상 소모 칼로리"></div><figcaption>유산소 기록</figcaption></figure>
-        <figure><div class="phone"><img src="/assets/screens/17-my.jpg" width="540" height="1174" loading="lazy" alt="마이 화면: 목표 칼로리와 체중, 탄단지 목표, 프로필 정보와 알림 설정"></div><figcaption>마이</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Privacy notice -->
-  <section class="section" id="prototype" aria-labelledby="proto-title">
-    <div class="wrap">
-      <div class="notice">
-        <span class="pill"><span class="dot" aria-hidden="true"></span>개인정보 안내</span>
-        <h2 id="proto-title">기록과 사진은 이렇게 다뤄요</h2>
+      <div class="band reveal">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>개인정보</span>
+        <h2 id="privacy-title">기록과 사진은 이렇게 다뤄요</h2>
         <p>기록과 대화는 계정에 저장되고, 계정을 삭제하면 함께 지워져요. 사진과 대화를 AI로 보내기 전에는 앱에서 먼저 동의를 물어요.</p>
-        <div class="notice-grid">
-          <div class="notice-item"><strong>기록은 계정에 안전하게</strong><span>프로필, 식단·운동 기록, 케일과의 대화는 계정에 저장돼요. 로그인하면 기기를 바꿔도 이어서 쓸 수 있어요.</span></div>
-          <div class="notice-item"><strong>사진은 분석에만</strong><span>식사 사진은 음식과 양을 알아보는 데 쓰고, 케일이 다시 볼 수 있도록 서버에 30일 동안만 보관해요. 개선을 위한 화면 녹화에 보일 수 있어요.</span></div>
-          <div class="notice-item"><strong>지우면 다 지워져요</strong><span>계정을 삭제하면 기록, 대화, 케일의 기억이 함께 삭제돼요.</span></div>
-          <div class="notice-item"><strong>광고 없음</strong><span>광고를 넣지 않고, 정보를 팔거나 다른 앱에 걸쳐 추적하지 않아요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침</a>을 확인하세요.</span></div>
+        <div class="band-grid">
+          <div class="band-item"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>기록은 계정에 안전하게</strong><span>프로필, 식단·운동 기록, 케일과의 대화는 계정에 저장돼요. 로그인하면 기기를 바꿔도 이어서 쓸 수 있어요.</span></div>
+          <div class="band-item"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/></svg>사진은 분석에만</strong><span>식사 사진은 음식과 양을 알아보는 데 쓰고, 케일이 다시 볼 수 있도록 서버에 30일 동안만 보관해요. 개선을 위한 화면 녹화에 보일 수 있어요.</span></div>
+          <div class="band-item"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l.8 12a2 2 0 0 0 2 1.9h4.4a2 2 0 0 0 2-1.9L17 7"/></svg>지우면 다 지워져요</strong><span>계정을 삭제하면 기록, 대화, 케일의 기억이 함께 삭제돼요.</span></div>
+          <div class="band-item"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/></svg>광고 없음</strong><span>광고를 넣지 않고, 정보를 팔거나 다른 앱에 걸쳐 추적하지 않아요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침</a>을 확인하세요.</span></div>
         </div>
         <div class="cta-row">
-          <a class="btn btn-yellow" href="/support/">지원 페이지</a>
-          <a class="btn btn-on-dark" href="mailto:info@sablers.com?subject=%5BCale%5D%20%EB%AC%B8%EC%9D%98">문의하기</a>
+          <a class="btn btn-band" href="/support/">지원 페이지</a>
+          <a class="btn btn-on-band" href="mailto:info@sablers.com?subject=%5BCale%5D%20%EB%AC%B8%EC%9D%98">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="section" aria-labelledby="end-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="end" id="end">
+        <h2 id="end-title">오늘 저녁부터<br>케일이랑 기록해 볼까요?</h2>
+        <p>가입 없이 바로 시작할 수 있어요.</p>
+        <div class="cta-row">
+          <a class="btn btn-store" href="https://apps.apple.com/kr/app/id6847017267">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <span class="store-label"><small>iPhone 무료</small>App Store에서 받기</span>
+          </a>
+        </div>
+        <div class="rise" aria-hidden="true">
+          <svg class="peek" viewBox="0 14 100 86"><path class="body" d="M50 18.6C77 18.6 99 36 99 64C99 88 90 99 66 99H34C10 99 1 88 1 64C1 36 23 18.6 50 18.6Z"/><g class="eyes"><ellipse class="eye" cx="38" cy="70.6" rx="8.2" ry="12.9" transform="rotate(8 38 70.6)"/><ellipse class="eye" cx="59" cy="74.3" rx="8.2" ry="12.9" transform="rotate(8 59 74.3)"/><circle class="shine" cx="41.4" cy="62" r="2.6"/><circle class="shine" cx="62.1" cy="65.75" r="2.6"/></g></svg>
         </div>
       </div>
     </div>
@@ -209,7 +295,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="28" height="28" loading="lazy"><span>Cale</span></a>
+      <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="28" height="28" loading="lazy"><span>Cale</span></a>
       <p class="mt-10">© 2026 Sablers. 문의 <a class="mail" href="mailto:info@sablers.com">info@sablers.com</a></p>
     </div>
     <ul class="foot-links">
