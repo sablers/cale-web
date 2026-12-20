@@ -454,6 +454,7 @@ table.data th { background: var(--surface); font-weight: 700; white-space: nowra
 .site-footer p { margin: 0; }
 .site-footer a.mail { color: var(--text); font-weight: 700; }
 .mt-10 { margin-top: 10px; }
+.mt-24 { margin-top: 24px; }
 @media (min-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr auto; align-items: start; } }
 @media (max-width: 560px) {
   .hero { padding-top: 28px; }
