@@ -144,6 +144,8 @@ strong { font-weight: 700; }
 @media (max-width: 360px) { .nav a { padding: 8px 8px; font-size: .9rem; } .site-header .brand span { display: none; } }
 
 /* ---------- buttons ---------- */
+[hidden] { display: none !important; }
+
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 56px; padding: 0 26px; border-radius: 18px; border: 0;

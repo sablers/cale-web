@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sablers.cale",
+      "sha256_cert_fingerprints": [
+        "BC:D6:8A:EE:28:1A:15:4A:CF:85:0F:78:7D:03:9E:75:BC:91:7B:6A:54:BA:50:34:1A:4B:AC:2D:70:F2:5D:90",
+        "53:1B:10:00:A4:D4:7C:2A:1C:E0:90:1C:54:E1:4C:D9:68:66:96:05:18:B1:CC:9E:48:3C:25:B2:38:20:36:39"
+      ]
+    }
+  }
+]

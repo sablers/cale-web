@@ -12,6 +12,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/styles.css">
+<script>
+  // Safari's Smart App Banner: 받기 without the app, 열기 with it (the app gets app-argument = the invite link).
+  (function () {
+    var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
+    var arg = c.length >= 4 ? ', app-argument=https://heycale.com/i/' + c : '';
+    document.write('<meta name="apple-itunes-app" content="app-id=6847017267' + arg + '">');
+  })();
+</script>
 <script src="/assets/errors.js" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cale">
@@ -111,10 +119,10 @@
 
         <div class="actions">
           <a class="btn btn-primary" id="install" href="https://apps.apple.com/kr/app/id6847017267">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <svg class="apple" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
             앱 설치하고 혜택 받기
           </a>
-          <a class="btn btn-soft" id="open" href="/">이미 앱이 있다면 바로 열기</a>
+          <a class="btn btn-soft" id="open" href="/" hidden>이미 앱이 있다면 바로 열기</a>
         </div>
         <p class="hint">설치 버튼을 누르면 초대 코드가 자동으로 복사돼요.</p>
 
@@ -173,24 +181,58 @@
     }
     document.getElementById('code').textContent = code;
     document.title = '초대 코드 ' + code + ' · Cale 케일';
-    // The app opens 코드 입력 with the code filled in (iOS and Android handle cale://code/…).
-    document.getElementById('open').href = 'cale://code/' + encodeURIComponent(code);
+    // How the link opens the app: the OS does it before this page loads (iOS Universal Links, Android App
+    // Links: /.well-known/*). This page only shows when the app is missing, or the link was opened somewhere
+    // that skips those (typed, in-app browsers). Never call cale:// in Safari: without the app it shows
+    // "주소가 유효하지 않기 때문에 Safari가 해당 페이지를 열 수 없습니다".
+    var link = 'https://heycale.com/i/' + code;
+    var ua = navigator.userAgent;
+    var android = /Android/i.test(ua);
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|BAND\/|Snapchat|Twitter/i.test(ua);
+    var install = document.getElementById('install'), open = document.getElementById('open');
+    if (android) {
+      // Google Play hands the code back after install (Install Referrer), so the app opens 코드 입력 with it.
+      var play = 'https://play.google.com/store/apps/details?id=com.sablers.cale&referrer=' +
+        encodeURIComponent('utm_source=invite&cale_code=' + code);
+      install.href = play;
+      install.querySelector('.apple').remove();
+      // intent:// opens the app if it is there, else Google Play: no error page either way.
+      open.href = 'intent://code/' + encodeURIComponent(code) + '#Intent;scheme=cale;package=com.sablers.cale;S.browser_fallback_url=' +
+        encodeURIComponent(play) + ';end';
+      open.hidden = false;
+    } else if (ios && inApp) {
+      // In-app browsers (카카오톡 etc.) don't follow Universal Links; their web views ignore cale:// quietly
+      // when the app is missing, unlike Safari.
+      open.href = 'cale://code/' + encodeURIComponent(code);
+      open.hidden = false;
+    }
 
     var toast = document.getElementById('toast'), hide;
     function say(text) {
       toast.textContent = text; toast.classList.add('on');
       clearTimeout(hide); hide = setTimeout(function () { toast.classList.remove('on'); }, 2200);
     }
-    function copy(silentFail) {
+    function copy(silentFail, withLink) {
       var ok = function () { say('초대 코드를 복사했어요'); };
       var fail = function () { if (!silentFail) say('코드를 길게 눌러 복사해 주세요'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(ok, fail);
-      } else { fail(); }
+      var cb = navigator.clipboard;
+      if (!cb || !cb.writeText) return fail();
+      // On the way to the App Store the clipboard holds the code as text (what 코드 입력 pastes) and the
+      // invite link as a URL, which the app looks for once on its first launch (no outside service).
+      if (withLink && window.ClipboardItem && cb.write) {
+        try {
+          return cb.write([new ClipboardItem({
+            'text/plain': new Blob([code], { type: 'text/plain' }),
+            'text/uri-list': new Blob([link], { type: 'text/uri-list' })
+          })]).then(ok, function () { cb.writeText(code).then(ok, fail); });
+        } catch (e) { /* a browser without text/uri-list: text only */ }
+      }
+      cb.writeText(code).then(ok, fail);
     }
-    document.getElementById('copy').addEventListener('click', function () { copy(false); });
-    // Copy on the way to the App Store too, so the code is ready to paste after install.
-    document.getElementById('install').addEventListener('click', function () { copy(true); });
+    document.getElementById('copy').addEventListener('click', function () { copy(false, false); });
+    // Copy on the way to the store too, so the code is ready after install.
+    install.addEventListener('click', function () { copy(true, true); });
   })();
 </script>
 </body>

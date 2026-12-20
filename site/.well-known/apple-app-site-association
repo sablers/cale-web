@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4H4Z446LHS.com.sablers.caly"],
+        "components": [
+          { "/": "/i/*", "comment": "Invite links: /i/KIWI7Q and /i/?c=KIWI7Q open 코드 입력 with the code" }
+        ]
+      }
+    ]
+  }
+}
