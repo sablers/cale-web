@@ -1,0 +1,11 @@
+@font-face { font-family: P; font-weight: 600; src: url("../../site/assets/fonts/pretendard-600.woff2"); }
+@font-face { font-family: P; font-weight: 800; src: url("../../site/assets/fonts/pretendard-800.woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: P, sans-serif; color: #1A1D1C; background: radial-gradient(900px 700px at 92% 110%, #CFF1E0 0%, #EAF8F1 45%, #FFFFFF 80%); position: relative; word-break: keep-all; }
+.brand { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 40px; letter-spacing: -0.03em; }
+.brand img { width: 64px; height: 64px; border-radius: 16px; }
+.hl { color: #23905F; }
+.bubble { position: absolute; padding: 16px 22px; border-radius: 24px; font-weight: 600; font-size: 24px; line-height: 1.4; box-shadow: 0 16px 40px -20px rgba(10,40,30,.35); }
+.agent { background: #FFFFFF; border-top-left-radius: 8px; }
+.me { background: #2F6E52; color: #fff; border-top-right-radius: 8px; }
