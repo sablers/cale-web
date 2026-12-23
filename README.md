@@ -16,7 +16,7 @@ Landing page, privacy policy and support page for **Cale (케일)**, served at h
 ## App links (invite links)
 
 - `site/.well-known/apple-app-site-association`: iOS Universal Links for `/i/*` (app ID `4H4Z446LHS.com.sablers.caly`, entitlement `applinks:heycale.com`).
-- `site/.well-known/assetlinks.json`: Android App Links for `com.sablers.cale` (upload key + m6 debug key SHA-256; add the Play app-signing key once Play App Signing is on).
+- `site/.well-known/assetlinks.json`: Android App Links for `com.sablers.cale` (Play app signing keys: the Android ≤16 key plus the Android 17+ classic and quantum-safe keys, all three from Play Console › App integrity; and the upload key for builds installed outside Play).
 - The Pages workflow uploads hidden files (`include-hidden-files: true`), so `.well-known/` is served. Both files must answer 200 with no redirect.
 - The invite page never calls `cale://` in Safari (that is what showed "주소가 유효하지 않기 때문에…" without the app). Android uses `intent://…;S.browser_fallback_url=<Play>`; iOS in-app browsers (카카오톡 etc.) get a `cale://` button; iOS Safari relies on Universal Links and the Smart App Banner (`apple-itunes-app` with `app-argument` = the invite link).
 - Deferred link: the store button copies the code as text and the invite link as a URL (iOS app reads it once on first launch); the Play link carries `referrer=cale_code=…` (Install Referrer API).
