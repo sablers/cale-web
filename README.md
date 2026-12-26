@@ -8,7 +8,7 @@ Landing page, privacy policy and support page for **Cale (케일)**, served at h
 - DNS: Porkbun. Apex A/AAAA → GitHub Pages IPs, `www` CNAME → `sablers.github.io`.
 - App repo: [sablers/cale-ios](https://github.com/sablers/cale-ios). Contact: info@sablers.com.
 - Local preview: `cd site && python3 -m http.server 8000`.
-- PR/local static check: `python3 -B tools/test-check-site.py && python3 -B tools/check-site.py` (offline; checks the publish tree, required legal routes and local links, and exact app association identities). This does not replace deployed HTTP or installed-device checks.
+- PR/local static check: `python3 -B tools/test-check-site.py && python3 -B tools/check-site.py` (offline; checks the publish tree, required legal routes and local links). This does not replace deployed HTTP or installed-device checks.
 - Design follows the app (cale-design `tokens/`): light = Fresh Mint, dark = Blue Lime via `prefers-color-scheme`; 빼꼼 is inline SVG drawn from the designer's original body (cale-design `mascot/`, viewBox `0 0 100 90.17`, faces `translate(0 -10.2)`); see cale-design ADR 0002 before changing it. Invite links `heycale.com/i/CODE` go through `404.html` to `/i/?c=CODE`.
 - App screens in `site/assets/shots/` are light/dark pairs (600px webp) from cale-design `screens/ios`; the hero chat is HTML (`#demo` + `assets/site.js`).
 - Fonts: Apple devices use the system font like the iOS app; others get Pretendard subset to the site's characters. After changing page text run `python3 tools/subset-fonts.py <cale-design>/fonts/pretendard`.

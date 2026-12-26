@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Small offline negative fixtures for the published-tree guard."""
 import importlib.util
-import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -16,12 +15,6 @@ class StaticContractTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.site = Path(self.tmp.name)
-        self.apple = {"applinks": {"details": [{"appIDs": [check_site.APPLE_APP], "components": [{"/": "/i/*"}]}]}}
-        self.android = [{"relation": ["delegate_permission/common.handle_all_urls"], "target": {
-            "namespace": "android_app", "package_name": check_site.ANDROID_PACKAGE,
-            "sha256_cert_fingerprints": sorted(check_site.ANDROID_FINGERPRINTS)}}]
-        self.write(".well-known/apple-app-site-association", json.dumps(self.apple))
-        self.write(".well-known/assetlinks.json", json.dumps(self.android))
         self.write(".nojekyll", "")
         self.write("CNAME", "heycale.com\n")
         self.write("robots.txt", "Sitemap: https://heycale.com/sitemap.xml\n")
@@ -42,21 +35,19 @@ class StaticContractTest(unittest.TestCase):
     def test_exact_fixture(self):
         self.assertEqual(check_site.check(self.site)[0], 6)
 
-    def test_missing_association(self):
-        (self.site / ".well-known/assetlinks.json").unlink()
-        with self.assertRaises(FileNotFoundError):
+    def test_missing_invitation_fallback(self):
+        (self.site / "404.html").unlink()
+        with self.assertRaisesRegex(ValueError, "missing invitation fallback"):
             check_site.check(self.site)
 
-    def test_wrong_ios_scope(self):
-        self.apple["applinks"]["details"][0]["components"][0]["/"] = "/*"
-        self.write(".well-known/apple-app-site-association", json.dumps(self.apple))
-        with self.assertRaisesRegex(ValueError, "scope"):
+    def test_wrong_pages_domain(self):
+        self.write("CNAME", "example.invalid")
+        with self.assertRaisesRegex(ValueError, "wrong Pages domain"):
             check_site.check(self.site)
 
-    def test_missing_android_key(self):
-        self.android[0]["target"]["sha256_cert_fingerprints"].pop()
-        self.write(".well-known/assetlinks.json", json.dumps(self.android))
-        with self.assertRaisesRegex(ValueError, "signing key"):
+    def test_wrong_legal_canonical(self):
+        self.write("privacy/index.html", '<link rel="canonical" href="https://example.invalid/privacy/">')
+        with self.assertRaisesRegex(ValueError, "missing page/canonical"):
             check_site.check(self.site)
 
     def test_missing_legal_page(self):
