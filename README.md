@@ -8,10 +8,11 @@ Landing page, privacy policy and support page for **Cale (케일)**, served at h
 - DNS: Porkbun. Apex A/AAAA → GitHub Pages IPs, `www` CNAME → `sablers.github.io`.
 - App repo: [sablers/cale-ios](https://github.com/sablers/cale-ios). Contact: info@sablers.com.
 - Local preview: `cd site && python3 -m http.server 8000`.
-- PR/main and local static check: `python3 -B tools/test-check-site.py && python3 -B tools/check-site.py && python3 -B tools/test_app_links.py -v` (offline; checks the publish tree, required legal routes, local links and app-link inputs). This does not replace deployed HTTP or installed-device checks.
+- PR/main and local static check: `python3 -B tools/test-check-site.py && python3 -B tools/check-site.py && python3 -B tools/test_app_links.py -v && node --test tools/test-errors.mjs` (offline; checks the publish tree, required legal routes, local links, app-link inputs and what error tracking may send). This does not replace deployed HTTP or installed-device checks.
 - Design follows the app (cale-design `tokens/`): light = Fresh Mint, dark = Blue Lime via `prefers-color-scheme`; 빼꼼 is inline SVG drawn from the designer's original body (cale-design `mascot/`, viewBox `0 0 100 90.17`, faces `translate(0 -10.2)`); see cale-design ADR 0002 before changing it. Invite links `heycale.com/i/CODE` go through `404.html` to `/i/?c=CODE`.
 - App screens in `site/assets/shots/` are light/dark pairs (600px webp) from cale-design `screens/ios`; the hero chat is HTML (`#demo` + `assets/site.js`).
 - Fonts: Apple devices use the system font like the iOS app; others get Pretendard subset to the site's characters. After changing page text run `python3 tools/subset-fonts.py <cale-design>/fonts/pretendard`.
+- Error tracking: `site/assets/errors.js` loads PostHog for errors only. `before_send` lets out an allowlist (error, known page path, browser) and drops everything else; addresses lose their query and hash, and invite codes (`/i/CODE`, `?c=CODE`), emails and long numbers are blanked in messages. To send a new field, add it there, to `tools/test-errors.mjs`, and to privacy policy §6 if it says something new. No other analytics on the site.
 - OG images: edit `tools/og/*.html`, then `node tools/og/render.js` (Playwright).
 
 ## App links (invite links)
