@@ -1,7 +1,7 @@
 /* Public marketing page analytics only. No network until an explicit opt-in. */
 (() => {
   'use strict';
-  const measurementId = null; // Set only to the verified public web-stream ID.
+  const measurementId = 'G-DCR90E3Q79'; // Cale public Web stream, heycale.com.
   const paths = ["/"];
   const origin = "https://heycale.com";
   const form = document.querySelector('[data-marketing-analytics]');

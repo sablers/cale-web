@@ -59,6 +59,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -B tools/check-site.py
           python3 -B tools/test_app_links.py -v
+          node --test tools/test-errors.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
