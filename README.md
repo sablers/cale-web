@@ -2,7 +2,7 @@
 
 Landing page, privacy policy and support page for **Cale (케일)**, served at https://heycale.com via GitHub Pages.
 
-- `site/` is the published folder (static HTML/CSS, no build step). Pages: `/`, `/privacy/`, `/support/`, `404.html`.
+- `site/` is the published folder (static HTML/CSS, no build step). Pages: `/`, `/terms/`, `/privacy/`, `/support/`, `/account/delete/`, `404.html`.
 - `site/CNAME` = `heycale.com`. `www.heycale.com` redirects to the apex (GitHub Pages).
 - Deploy: explicitly dispatch `.github/workflows/pages.yml` on `main` with `source_sha` equal to the exact signed current main SHA after its static-site CI succeeds. The release checks the exact static tree and app-link inputs and uploads `site/` once (including hidden files) through the existing Pages environment. Source merges do not deploy. Verify the public site after actual deployment.
 - DNS: Porkbun. Apex A/AAAA → GitHub Pages IPs, `www` CNAME → `sablers.github.io`.
