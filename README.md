@@ -21,3 +21,9 @@ Landing page, privacy policy and support page for **Cale (케일)**, served at h
 - The Pages workflow uploads hidden files (`include-hidden-files: true`), so `.well-known/` is served. Both files must answer 200 with no redirect.
 - The invite page never calls `cale://` in Safari (that is what showed "주소가 유효하지 않기 때문에…" without the app). Android uses `intent://…;S.browser_fallback_url=<Play>`; iOS in-app browsers (카카오톡 etc.) get a `cale://` button; iOS Safari relies on Universal Links and the Smart App Banner (`apple-itunes-app` with `app-argument` = the invite link).
 - Deferred link: the store button copies the code as text and the invite link as a URL (iOS app reads it once on first launch); the Play link carries `referrer=cale_code=…` (Install Referrer API).
+
+
+## Optional website analytics
+
+- GA4 is restricted to exact public home /. The local checkbox starts off every page visit; there is no Google tag or network request before opting in. Query/fragment URLs, app routes and invitation/child/video/authentication pages remain excluded. Unchecking disables the tag and reloads; no account ID, ads, enhanced conversions or referring page is included. Existing error-only instrumentation is unchanged.
+- Configure the verified public Web stream Measurement ID in `site/assets/marketing-analytics.js` only after its property is confirmed for this exact site. A null ID is intentionally inactive. Before publication, disable GA4 Enhanced Measurement in the stream, Google signals and user-provided data, ads personalization and connected advertising destinations. No other analytics vendors are introduced. Test with a synthetic tag ID and networkless fixture, not live tracking events. See [Google consent](https://developers.google.com/tag-platform/security/guides/consent), [privacy](https://developers.google.com/tag-platform/security/guides/privacy), [manual pageviews](https://developers.google.com/analytics/devguides/collection/ga4/views).

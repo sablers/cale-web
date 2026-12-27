@@ -25,3 +25,4 @@ jobs:
           python3 -B tools/test-check-site.py
           python3 -B tools/check-site.py
           python3 -B tools/test_app_links.py -v
+          node --test tools/marketing-analytics.test.mjs
