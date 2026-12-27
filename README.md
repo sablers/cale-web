@@ -13,6 +13,7 @@ Landing page, privacy policy and support page for **Cale (케일)**, served at h
 - App screens in `site/assets/shots/` are light/dark pairs (600px webp) from cale-design `screens/ios`; the hero chat is HTML (`#demo` + `assets/site.js`).
 - Fonts: Apple devices use the system font like the iOS app; others get Pretendard subset to the site's characters. After changing page text run `python3 tools/subset-fonts.py <cale-design>/fonts/pretendard`.
 - Error tracking: `site/assets/errors.js` loads PostHog for errors only. `before_send` lets out an allowlist (error, known page path, browser) and drops everything else; addresses lose their query and hash, and invite codes (`/i/CODE`, `?c=CODE`), emails and long numbers are blanked in messages. To send a new field, add it there, to `tools/test-errors.mjs`, and to privacy policy §6 if it says something new. Optional GA4 marketing analytics is a separate explicit opt-in, described below.
+- Search Console: property `https://heycale.com/` (boss@sablers.com). `site/google490866862e1ee12d.html` proves ownership; Google re-checks it, so keep it.
 - OG images: edit `tools/og/*.html`, then `node tools/og/render.js` (Playwright).
 
 ## App links (invite links)
