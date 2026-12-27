@@ -4,7 +4,8 @@ heycale.com 정적 사이트(GitHub Pages). 자세한 건 [README.md](README.md)
 
 ## 확인 방법
 - 미리보기: `cd site && python3 -m http.server 8000`
-- 배포 = `main` 머지(`.github/workflows/pages.yml`). 머지 후 https://heycale.com 에서 확인.
+- 일반 PR/main CI는 `python3 -B tools/test-check-site.py`, `python3 -B tools/check-site.py`, `python3 -B tools/test_app_links.py -v`로 정적 사이트와 app-link 입력을 확인해요. 사이트/앱 링크 변경은 정확한 로컬 결과를 남겨요.
+- `main` 머지는 배포하지 않아요. 서명된 현재 main 및 동일 SHA CI 성공을 확인한 뒤 `Deploy GitHub Pages` 수동 실행의 `source_sha`로 정확히 선택해요. 실제 배포 후 https://heycale.com 에서 확인.
 - `.well-known/` 두 파일은 리다이렉트 없이 200이어야 해요(`curl -sI https://heycale.com/.well-known/assetlinks.json`).
 
 ## 자주 놓치는 것
