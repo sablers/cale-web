@@ -7,7 +7,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ORIGIN = "https://heycale.com"
-REQUIRED_PAGES = {"/", "/privacy/", "/support/", "/account/delete/"}
+REQUIRED_PAGES = {"/", "/privacy/", "/support/", "/account/delete/", "/terms/"}
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -61,6 +61,8 @@ def routes(site):
 
 def local_links(site):
     pages = {path: Page(path) for path in site.rglob("*.html")}
+    for path in pages:
+        require("[확인 필요]" not in path.read_text(encoding="utf-8"), f"{path.relative_to(site)}: unfilled placeholder")
     count = 0
     for path, page in pages.items():
         base = ORIGIN + "/" + path.relative_to(site).as_posix()

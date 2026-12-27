@@ -33,7 +33,7 @@ class StaticContractTest(unittest.TestCase):
         path.write_text(content, encoding="utf-8")
 
     def test_exact_fixture(self):
-        self.assertEqual(check_site.check(self.site)[0], 6)
+        self.assertEqual(check_site.check(self.site)[0], 7)
 
     def test_missing_invitation_fallback(self):
         (self.site / "404.html").unlink()
@@ -53,6 +53,11 @@ class StaticContractTest(unittest.TestCase):
     def test_missing_legal_page(self):
         (self.site / "account/delete/index.html").unlink()
         with self.assertRaisesRegex(ValueError, "missing page/canonical"):
+            check_site.check(self.site)
+
+    def test_unfilled_placeholder(self):
+        self.write("i/index.html", "<p>[확인 필요]</p>")
+        with self.assertRaisesRegex(ValueError, "unfilled placeholder"):
             check_site.check(self.site)
 
     def test_missing_asset(self):

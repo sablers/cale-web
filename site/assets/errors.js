@@ -10,7 +10,7 @@
 (function () {
   var KEY = "phc_vKd9ToPKQqDVo9pNnoFb3YL7pMCdRtVttCwp2DLRxwFc";
   var HOST = "heycale.com";
-  var PAGES = ["/", "/privacy/", "/support/", "/account/delete/", "/i/"];
+  var PAGES = ["/", "/privacy/", "/support/", "/account/delete/", "/terms/", "/i/"];
   // token and distinct_id (random per page load, kept in memory) are what PostHog needs to accept the
   // event; $process_person_profile: false keeps it from creating a person.
   var KEEP = ["token", "distinct_id", "$process_person_profile", "$lib", "$lib_version",
